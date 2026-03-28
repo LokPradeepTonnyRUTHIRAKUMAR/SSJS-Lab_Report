@@ -1,18 +1,24 @@
-import express from "express" // new js
-
 const express = require("express") // old js
-
+const cors = require("cors")
 
 const app = express()
 const port = 3000
 
-app.get("/", (req, res) => {
-	res.json({ msg: "Hello World!" })
+app.use(cors())
+app.use(express.json())
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Welcome to my API' })
 })
+
+const studentsRoutes = require("./routes/students")
+app.use("/api/students", studentsRoutes)
 
 app.listen(port, () => {
 	console.log(`Example app listening on port ${port}`)
 })
+
+
 
 // NODEMON
 
